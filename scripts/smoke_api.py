@@ -320,6 +320,9 @@ def main():
         check("П-12: выгрузка старого снимка отражает старые строки",
               isinstance(r1, str) and r1 != r2 and "исправление вверх" in r1,
               str(r1)[:300])
+        check("П-12: report.csv с BOM — Excel открывает кириллицу без искажений",
+              isinstance(r1, str) and r1.startswith("\ufeff"),
+              f"первые символы: {r1[:10]!r}")
         s, d = call("GET", "/report?snapshot=999", profile="B")
         check("Ф-20: выгрузка только контролёром (403)", s == 403, f"code={s}")
 

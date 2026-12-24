@@ -1,4 +1,6 @@
-# --- 
+# --- БД
+data/pm02.db
+data/*.db
 data/*.db
 data/*.db-journal
 data/*.db-wal
@@ -6,6 +8,7 @@ data/*.db-shm
 
 # --- Python
 __pycache__/
+*.pyc
 *.py[cod]
 .pytest_cache/
 
@@ -28,6 +31,7 @@ Desktop.ini
 .DS_Store
 
 # --- Личная Документация
-пометки.txt
+пометка.txt
+пометка2.txt
 Инструкция и сценарии для тестирования работы.md
 

@@ -39,7 +39,9 @@ def csv_cell(v):
 def summary_to_csv(payload):
     """Выгрузка report.csv из сохранённого снимка: заголовки и единицы.
     Две секции: коррекции (до/после/разница/причина) и действующие начисления.
-    Пустая выборка даёт только заголовки (Ф-09)."""
+    Пустая выборка даёт только заголовки (Ф-09).
+    Файл начинается с BOM: без него Excel по двойному щелчку открывает
+    UTF-8 как ANSI, и кириллица превращается в «кракозябры»."""
     lines = ["Секция: коррекции"]
     lines.append(";".join(REPORT_HEADER))
     for r in payload.get("corrected", []):
@@ -53,7 +55,7 @@ def summary_to_csv(payload):
         lines.append(";".join(csv_cell(x) for x in (
             r["account"], r["meter"], r["period"],
             r["volume"], r["amount"], "да" if r["closed"] else "нет")))
-    return "\n".join(lines) + "\n"
+    return "\ufeff" + "\n".join(lines) + "\n"
 
 
 class Handler(BaseHTTPRequestHandler):
