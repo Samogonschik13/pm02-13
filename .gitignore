@@ -1,0 +1,33 @@
+# --- 
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+
+# --- Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# --- Сборка exe
+build/
+dist/
+*.spec
+
+# --- Виртуальные окружения
+.venv/
+venv/
+
+# --- Редакторы и ОС
+.vscode/
+.idea/
+*.swp
+*~
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# --- Личная Документация
+пометки.txt
+Инструкция и сценарии для тестирования работы.md
+

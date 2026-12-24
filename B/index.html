@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Клиент B — Расчётный центр</title>
+<link rel="stylesheet" href="/shared/screen.css">
+</head>
+<body>
+<header>
+  <h1>Расчётный центр</h1>
+  <span class="role">Роль B / S</span>
+  <span class="port">порт 8152</span>
+  <span style="margin-left:auto">Профиль:
+    <select id="profile">
+      <option value="B">B — расчётчик</option>
+      <option value="S">S — контролёр начислений</option>
+    </select>
+  </span>
+</header>
+<main>
+  <p id="status" class="bad">Подключение к сервису...</p>
+  <p id="refusal" class="muted">Панель диагностики (Ф-20): отказов не было.</p>
+  <nav id="nav"></nav>
+  <div id="screen"></div>
+</main>
+<script src="/shared/api.js"></script>
+<script src="/shared/ui.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
