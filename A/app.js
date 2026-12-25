@@ -28,14 +28,22 @@ async function refreshDiag() {
 }
 
 async function accountsList() {
-  const d = await apiGet("/state?entity=accounts", ROLE);
-  return (d.data && d.data.items) || [];
+  try {
+    const d = await apiGet("/state?entity=accounts", ROLE);
+    return (d.data && d.data.items) || [];
+  } catch (e) {
+    return [];   // сервис недоступен — экран всё равно строится (П-08)
+  }
 }
 
 async function metersList(account) {
   const q = account ? "&account=" + encodeURIComponent(account) : "";
-  const d = await apiGet("/state?entity=meters" + q, ROLE);
-  return (d.data && d.data.items) || [];
+  try {
+    const d = await apiGet("/state?entity=meters" + q, ROLE);
+    return (d.data && d.data.items) || [];
+  } catch (e) {
+    return [];   // сервис недоступен — экран всё равно строится (П-08)
+  }
 }
 
 function accountSelect(all, value, onChange) {

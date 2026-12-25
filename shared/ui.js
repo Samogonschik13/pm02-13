@@ -102,9 +102,17 @@ function errText(d, status) {
   return (d && (d.message || d.reason)) || ("код " + status);
 }
 
-/* Команда к сервису: успех — тост и данные; отказ — тост с причиной. */
+/* Команда к сервису: успех — тост и данные; отказ — тост с причиной.
+   Недоступный сервис — явный отказ без ложного успеха (П-08): ввод
+   остаётся на экране, черновик не очищается. */
 async function runCmd(action, args, profile) {
-  const r = await apiCommand(action, args, profile);
+  let r;
+  try {
+    r = await apiCommand(action, args, profile);
+  } catch (e) {
+    toast("Сервис недоступен (" + e.message + "). Команда не отправлена.", false);
+    return null;
+  }
   if (r.status >= 200 && r.status < 300) {
     toast("Выполнено: " + action, true);
     return r.data;

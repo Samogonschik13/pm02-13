@@ -1,0 +1,13 @@
+test_e01_full_cycle_p07 (__main__.TestEndToEnd.test_e01_full_cycle_p07)
+E01/П-07: полный путь через все роли, видимость в A, действия по состоянию. ... ok
+test_e02_recovery_p08 (__main__.TestEndToEnd.test_e02_recovery_p08)
+E02/П-08: команда сохранена в хранилище; перезапуск — исходный ответ. ... ok
+test_e03_snapshots_p12 (__main__.TestEndToEnd.test_e03_snapshots_p12)
+E03/П-12: снимок фиксирует строки; старый снимок выгружает старые данные. ... ok
+test_e04_dispute_and_replacement_f25 (__main__.TestEndToEnd.test_e04_dispute_and_replacement_f25)
+E04/Ф-25: спор по идентификатору, замена прибора за одну дату, Ф-02. ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.469s
+
+OK

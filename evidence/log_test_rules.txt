@@ -1,0 +1,25 @@
+test_m01_v1_case_a (__main__.TestRules.test_m01_v1_case_a)
+M01. V1, случай A ТЗ: 13;22 -> 9 м³, 220 руб. ... ok
+test_m02_v1_case_b (__main__.TestRules.test_m02_v1_case_b)
+M02. V1, случай B: 45;50 -> 5 м³, 100 руб. (весь расход в норме). ... ok
+test_m03_v1_case_c (__main__.TestRules.test_m03_v1_case_c)
+M03. V1, случай C: 8;6 -> отказ: показание меньше предыдущего. ... ok
+test_m04_v2_case_a (__main__.TestRules.test_m04_v2_case_a)
+M04. V2 (норма 8), повтор A: 13;22 -> 9 м³, 190 руб. (Ф-05). ... ok
+test_m05_v2_case_d (__main__.TestRules.test_m05_v2_case_d)
+M05. V2, случай D: 18;26 -> 8 м³, 160 руб. ... ok
+test_m06_v2_case_b_unchanged (__main__.TestRules.test_m06_v2_case_b_unchanged)
+M06. V2, повтор B: 45;50 -> ответ совпадает с V1 (100 руб.). ... ok
+test_m07_v2_case_c_unchanged (__main__.TestRules.test_m07_v2_case_c_unchanged)
+M07. V2, повтор C: 8;6 -> отказ, как в V1 (Ф-05). ... ok
+test_m08_boundary_zero (__main__.TestRules.test_m08_boundary_zero)
+M08. Собственная граница: 0;0 -> 0 м³, 0 руб. (нулевое начисление ... ok
+test_m09_closed_month_diff_net_zero (__main__.TestRules.test_m09_closed_month_diff_net_zero)
+M09. Условие Ф-07: разница по закрытому начислению с учётом уже ... ok
+test_m10_over_rate_split (__main__.TestRules.test_m10_over_rate_split)
+M10. Дефект Ф-26: повышенная ставка применяется к превышению, ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.000s
+
+OK

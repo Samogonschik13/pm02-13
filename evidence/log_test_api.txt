@@ -1,0 +1,25 @@
+test_i01_restart_keeps_data (__main__.TestIntegration.test_i01_restart_keeps_data)
+I01/Ф-27: перезапуск — база, справочники и журнал команд сохраняются. ... ok
+test_i02_import_rights (__main__.TestIntegration.test_i02_import_rights)
+I02/Ф-27: запрет импорта для обычной роли (403), превью — доступно. ... ok
+test_i03_migration_repeatable (__main__.TestIntegration.test_i03_migration_repeatable)
+I03/Ф-27: повтор миграции без изменений ключей и записей. ... ok
+test_i04_import_accepted (__main__.TestIntegration.test_i04_import_accepted)
+I04/Ф-27: импорт input.csv — принято 2, записи в базе. ... ok
+test_i05_reimport_no_duplicates (__main__.TestIntegration.test_i05_reimport_no_duplicates)
+I05/Ф-27: повтор импорта — 0/2, без дублей, с пояснением. ... ok
+test_i06_invalid_file_rolled_back (__main__.TestIntegration.test_i06_invalid_file_rolled_back)
+I06/Ф-27: откат неверного файла — пакет целиком, без частичных записей. ... ok
+test_i07_p05_failure_rollback (__main__.TestIntegration.test_i07_p05_failure_rollback)
+I07/Ф-27: сбой П-05 внутри операции — откат, повтор даёт результат один раз. ... ok
+test_i08_command_replay (__main__.TestIntegration.test_i08_command_replay)
+I08/Ф-27: повтор команды с тем же кодом — исходный ответ без новой записи. ... ok
+test_i09_changed_body_conflict (__main__.TestIntegration.test_i09_changed_body_conflict)
+I09/Ф-27: изменённое тело под тем же кодом команды — 409. ... ok
+test_i10_stale_version_rejected (__main__.TestIntegration.test_i10_stale_version_rejected)
+I10/Ф-27: правка по устаревшей версии — 409 с действующей редакцией. ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.459s
+
+OK

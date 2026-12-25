@@ -3,7 +3,10 @@
    Коды ответов: 200 успех, 400 формат, 403 права, 409 конфликт, 422 отказ
    по предметному правилу, 500 технический сбой. */
 
-const API_BASE = "http://127.0.0.1:8150";
+/* Адрес сервиса: по умолчанию 8150; тесты и второй экземпляр комплекса
+   задают свой порт параметром ?api=http://127.0.0.1:8162 в адресе страницы. */
+const API_BASE = new URLSearchParams(location.search).get("api")
+  || "http://127.0.0.1:8150";
 
 async function apiGet(path, profile) {
   const headers = { "X-Profile": profile };

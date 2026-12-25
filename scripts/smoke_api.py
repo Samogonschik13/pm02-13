@@ -62,6 +62,13 @@ def check(name, cond, detail=""):
 def main():
     db_path = tempfile.mktemp(suffix=".db")
     env = dict(os.environ, PM02_DB=db_path, PM02_PORT=str(PORT))
+    try:
+        if call("GET", "/diag")[0] == 200:
+            print(f"Порт {PORT} уже занят работающим сервисом — остановите "
+                  "его и повторите запуск смоука")
+            return 1
+    except Exception:
+        pass
     srv = subprocess.Popen([sys.executable, "API/server.py"], cwd=ROOT, env=env,
                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
@@ -144,7 +151,7 @@ def main():
         check("П-09: команда принята (дело 2)", s == 200 and d.get("caseId") == 2,
               str(d))
         s2, d2 = cmd("submit_reading", args_sub, cid="smoke-submit-repeat")
-        check("П-09: повтор с тем же кодом даёт исходный ответ без новой записи",
+        check("I08/П-09: повтор с тем же кодом даёт исходный ответ без новой записи",
               s2 == 200 and d2.get("repeated") is True
               and d2.get("caseId") == 2, str(d2))
         s3, d3 = cmd("submit_reading", dict(args_sub, value=31),
@@ -159,6 +166,28 @@ def main():
                               "verdict": "reread"}, "C")
         check("П-10/I10: правка по устаревшей версии отклонена (409) "
               "с действующей редакцией", s == 409 and "current" in d, f"code={s}")
+
+        # --- I01/Ф-27: перезапуск сервиса — данные сохраняются -------------------------
+        s, r0 = call("GET", "/state?entity=readings", profile="S")
+        total0 = r0["total"]
+        srv.terminate()
+        try:
+            srv.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            srv.kill()
+        srv = subprocess.Popen([sys.executable, "API/server.py"], cwd=ROOT, env=env,
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        for _ in range(50):
+            time.sleep(0.2)
+            try:
+                if call("GET", "/diag")[0] == 200:
+                    break
+            except Exception:
+                pass
+        s, r1 = call("GET", "/state?entity=readings", profile="S")
+        check("I01/Ф-27: перезапуск сервиса — база сохранена, сервис отвечает",
+              s == 200 and r1["total"] == total0 and total0 > 0,
+              f"was={total0} now={r1['total']}")
 
         # --- миграция П-11 ----------------------------------------------------------
         s, before = call("GET", "/state?entity=readings", profile="S")
@@ -274,12 +303,12 @@ def main():
                         encoding="utf-8").read()
         s, d = cmd("import_readings", {"filename": "add_readings.csv",
                                        "text": add_text}, "S")
-        check("I07/П-04: конфликт ключа (M1, 2027-04-01: 30 вместо 27) — "
+        check("I11/П-04: конфликт ключа (M1, 2027-04-01: 30 вместо 27) — "
               "пакет отклонён (422)",
               s == 422 and "уже существует" in d.get("message", ""),
               f"code={s} {str(d.get('message', ''))[:120]}")
         s, r = call("GET", "/state?entity=readings&meter=M1", profile="S")
-        check("I07/П-04: после отказа пакета число записей не изменилось",
+        check("I11/П-04: после отказа пакета число записей не изменилось",
               r["total"] == n_before, f"was={n_before} now={r['total']}")
 
         # --- Ф-25: спор и замена прибора ---------------------------------------------

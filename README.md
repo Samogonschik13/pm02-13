@@ -34,9 +34,15 @@ python tools/ctl.py reset     # удалить и пересоздать баз�
 python tools/ctl.py migrate   # обновление схемы V1 → V2 (повтор безопасен)
 python tools/ctl.py info      # версия схемы и число записей
 python tests/test_rules.py    # 10 модульных проверок расчётного ядра
-python scripts/smoke_api.py   # 40+ интеграционных проверок (свой порт 8159)
+python tests/test_api.py      # 10 проверок БД/API I01–I10 (свой порт 8160)
+python tests/test_e2e.py      # 4 сквозных E01–E04: П-07, П-08, П-12, Ф-25
+python tests/test_browser.py  # 7 UI-проверок U01–U07 (Playwright, порт 8162)
+python scripts/smoke_api.py   # ~50 интеграционных проверок (свой порт 8159)
 python tools/run_all.py       # сервис + три клиента одним запуском
 ```
+
+UI-тесты требуют одноразовой установки пакета: `pip install playwright`
+(браузер отдельно не ставится — используется предустановленный Edge).
 
 ## Сборка exe (самодостаточные программы)
 

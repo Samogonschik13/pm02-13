@@ -1,0 +1,22 @@
+/home/z/my-project/pm02-13/tests/test_browser.py:183: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/z/my-project/pm02-13/data/input.csv' mode='r' encoding='utf-8'>
+  text = open(os.path.join(ROOT, "data", "input.csv"), encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_u01_a_submit_with_result (__main__.TestUI.test_u01_a_submit_with_result)
+U01: A, успешное действие — расчёт и номер дела читаются на экране. ... ok
+test_u02_a_rejection_keeps_input (__main__.TestUI.test_u02_a_rejection_keeps_input)
+U02: A, отказ — ошибка видна, введённые данные не очищены. ... ok
+test_u03_b_conduct_with_receipt (__main__.TestUI.test_u03_b_conduct_with_receipt)
+U03: B, проведение дела — квитанция с суммой читается в уведомлении. ... ok
+test_u04_b_import_rejection_keeps_file (__main__.TestUI.test_u04_b_import_rejection_keeps_file)
+U04: B (S), импорт неверного файла — отказ 422, файл не сброшен. ... ok
+test_u05_c_decision_visible (__main__.TestUI.test_u05_c_decision_visible)
+U05: C, успешное действие — вердикт решения виден на экране. ... ok
+test_u06_c_stale_version_no_hidden_write (__main__.TestUI.test_u06_c_stale_version_no_hidden_write)
+U06: C, отказ по устаревшей версии — 409 виден, лишнего решения нет. ... ok
+test_u07_p08_draft_survives_restart (__main__.TestUI.test_u07_p08_draft_survives_restart)
+U07/П-08: черновик переживает выключение сервиса; ложного успеха нет. ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 6.567s
+
+OK

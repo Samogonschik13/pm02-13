@@ -31,14 +31,22 @@ async function refreshDiag() {
 }
 
 async function accountsList() {
-  const d = await apiGet("/state?entity=accounts", profile);
-  return (d.data && d.data.items) || [];
+  try {
+    const d = await apiGet("/state?entity=accounts", profile);
+    return (d.data && d.data.items) || [];
+  } catch (e) {
+    return [];   // сервис недоступен — экран всё равно строится (П-08)
+  }
 }
 
 async function metersList(account) {
   const q = account ? "&account=" + encodeURIComponent(account) : "";
-  const d = await apiGet("/state?entity=meters" + q, profile);
-  return (d.data && d.data.items) || [];
+  try {
+    const d = await apiGet("/state?entity=meters" + q, profile);
+    return (d.data && d.data.items) || [];
+  } catch (e) {
+    return [];   // сервис недоступен — экран всё равно строится (П-08)
+  }
 }
 
 function accountSelect(all, value, onChange) {
@@ -386,9 +394,9 @@ async function renderB4(box, token) {
             toast("Импорт: принято " + imp2.accepted + ", пропущено " +
               imp2.skipped + ", отклонено " + imp2.rejected, true);
             showScreen();
-          } else {
-            showScreen();
           }
+          /* отказ: экран не перерисовывается — выбранный файл и превью
+             остаются на месте (Ф-27: отказ с сохранением ввода, П-04) */
         }, profile === "S" ? "" : "ghost"));
     };
     reader.readAsText(f, "utf-8");
